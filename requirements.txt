@@ -1,2 +1,7 @@
-psycopg2
 fastapi
+sqlalchemy
+python-dotenv
+psycopg2-binary
+uvicorn
+python-jose
+passlib[bcrypt]
