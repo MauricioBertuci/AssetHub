@@ -3,32 +3,25 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Load environment variables from .env
 load_dotenv()
 
-# Fetch variables
-USER = os.getenv("USER")
-PASSWORD = os.getenv("PASSWORD")
-HOST = os.getenv("HOST")
-PORT = os.getenv("PORT")
-DBNAME = os.getenv("DBNAME")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_HOST = os.getenv("DB_HOST")
+DB_PORT = os.getenv("DB_PORT", "5432")
+DB_NAME = os.getenv("DB_NAME")
 
-# URL de conexão para o banco de dados
-DATABASE_URL = f"postgresql+psycopg2://{USER}:{PASSWORD}@{HOST}:{PORT}/{DBNAME}"
+if not all([DB_USER, DB_PASSWORD, DB_HOST, DB_NAME]):
+    raise RuntimeError("Variáveis do banco faltando no .env (DB_USER/DB_PASSWORD/DB_HOST/DB_NAME).")
 
-# Criar o engine
-engine = create_engine(
-    DATABASE_URL,
-    pool_pre_ping=True,
-)
+DATABASE_URL = f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
-# Criar sessão
-SessionLocal = sessionmaker(bind=engine)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
-# Base para os models
-Base = declarative_base() 
+SessionLocal = sessionmaker(bind=engine, autocommit=False, autoflush=False)
 
-# Dependencias para injetar sessão (FastApi)
+Base = declarative_base()
+
 def get_db():
     db = SessionLocal()
     try:
@@ -36,10 +29,9 @@ def get_db():
     finally:
         db.close()
 
-
-# Test the connection
-try:
-    with engine.connect() as connection:
-        print("Connection successful!")
-except Exception as e:
-    print(f"Failed to connect: {e}")
+if __name__ == "__main__":
+    try:
+        with engine.connect():
+            print("Connection successful!")
+    except Exception as e:
+        print(f"Failed to connect: {e}")

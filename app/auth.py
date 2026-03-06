@@ -8,7 +8,7 @@ import jwt
 
 SECRET_KEY: str = os.getenv("SECRETY_KEY")
 ALGORITHM: str = os.getenv("ALGORITHM")
-ACESS_TOKEN_MINUTES: int = int(os.getenv("ACCESS_TOKEN_MINUTES"))
+ACESS_TOKEN_MINUTES: int = os.getenv("ACCESS_TOKEN_MINUTES")
 
 # CryptContext: prioriza bcrypt_sha256 (evita limite 72 bytes), mantém bcrypt para compatibilidade.
 pwd_context = CryptContext(schemes=["bcrypt_sha256", "bcrypt"], default="bcrypt_sha256", deprecated="auto")

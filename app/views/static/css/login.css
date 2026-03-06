@@ -1,0 +1,124 @@
+:root {
+  --bg: #0b1220;
+  --card: #121b2f;
+  --border: #1f2a44;
+  --text: #e7eefc;
+  --muted: #b9c7e6;
+  --input-bg: #0d1528;
+  --input-border: #223055;
+  --focus: #3c5cff;
+  --danger: #ff4d4d;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(420px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.card__header h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+
+.card__header p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.form { display: grid; gap: 12px; }
+
+.field label {
+  display: block;
+  font-size: 13px;
+  margin: 0 0 6px;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.field input:focus {
+  border-color: var(--focus);
+}
+
+.hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.9;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  background: var(--focus);
+  color: white;
+  font-weight: 700;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.alert {
+  display: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  border: 1px solid transparent;
+}
+
+.alert--error {
+  border-color: rgba(255,77,77,.45);
+  background: rgba(255,77,77,.12);
+  color: #ffd2d2;
+}
+
+.card__footer {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.link {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.link:hover { text-decoration: underline; }
